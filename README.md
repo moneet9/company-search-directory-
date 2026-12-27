@@ -35,7 +35,7 @@ Search accepts current and former names, company numbers and partial numbers of 
 ## Deploy to GitHub Pages
 
 The included GitHub Actions workflow deploys the static site whenever changes
-are pushed to `main`. In the repository settings, open Pages and select
+are pushed to `master`. In the repository settings, open Pages and select
 **GitHub Actions** as the build and deployment source. The workflow publishes
 the site files from the repository root; tests, chat notes, and the local demo
 video are not part of the published site.
