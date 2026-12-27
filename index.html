@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="Search illustrative FileSure records by name or company number.">
+  <title>Company Search | FileSure</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="csv.js"></script>
+  <script defer src="search.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#search-input">Skip to search</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="FileSure home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="currentColor"/>
+          <path d="M11 10h13l6 6v14H11z" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M24 10v7h6M15 21h10M15 25h7" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>FileSure<span class="brand-dot">.</span></span>
+      </a>
+      <span class="header-context">Company directory</span>
+      <span class="demo-badge"><span class="demo-dot"></span> Illustrative data</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Company search</h1>
+        <p>Search by current name, old name or company number. Spelling mistakes are OK.</p>
+      </div>
+    </section>
+
+    <section class="search-panel" aria-label="Search companies">
+      <form id="search-form" role="search">
+        <label class="field-label" for="search-input">Company name or number</label>
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <input id="search-input" type="search" placeholder="Name or company number" autocomplete="off" aria-describedby="search-hint">
+          <button id="search-submit" class="primary-button" type="submit">Search</button>
+        </div>
+        <p id="search-hint" class="hint">Search current or former names, or enter at least 6 characters of a company number.</p>
+      </form>
+      <div class="examples">
+        <span class="examples-label">Try an example</span>
+        <div class="example-list">
+          <button type="button" data-query="Chandika Textiles Private Limited" title="Search a registered name">Chandika Textiles</button>
+          <button type="button" data-query="Chandka Textiles" title="Try a misspelling">Chandka Textiles <span class="example-note">· typo</span></button>
+          <button type="button" data-query="Harbourly Electricals Private Limited" title="Search a former name">Harbourly Electricals <span class="example-note">· former</span></button>
+          <button type="button" data-query="U63241UP2023PTC100000" title="Search a company number">Company number</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="directory" aria-labelledby="results-title">
+      <div class="directory-head">
+        <div>
+          <h2 id="results-title">Browse companies</h2>
+          <p id="result-count" class="result-count" role="status" aria-live="polite">Loading company data…</p>
+        </div>
+        <div class="filters" aria-label="Filter companies">
+          <label>State<select id="state-filter"><option value="">All states</option></select></label>
+          <label>Status<select id="status-filter"><option value="">All statuses</option></select></label>
+          <button type="button" id="reset-filters" class="text-button" hidden>Clear filters</button>
+        </div>
+      </div>
+      <div id="notice" aria-live="polite"></div>
+      <div id="results"></div>
+      <div class="more-wrap"><button id="show-more" class="secondary-button" type="button" hidden>Show more</button></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div>FileSure <span>·</span> Illustrative records <span>·</span> Not an official registry</div></footer>
+</body>
+</html>
